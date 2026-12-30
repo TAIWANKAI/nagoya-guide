@@ -51,6 +51,8 @@ button:hover{background:#fff3c4}button[aria-pressed=true]{background:var(--ink);
 .all button:hover{background:#fff3c4}.all b{font-weight:900}
 .bars{display:flex;margin:16px 0 8px;border:3px solid var(--ink)}.bars i{display:block;height:44px;font-style:normal;font-weight:900;font-size:15px;line-height:44px;text-align:center;border-right:3px solid var(--ink);overflow:hidden}.bars i:last-child{border:0}
 .hot2 li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:2px solid #1b162622;align-items:start}.hot2 s{width:16px;height:16px;margin-top:5px;border:2px solid var(--ink)}.hot2 small{font-size:14px;display:block}
+.tb{width:100%;border-collapse:collapse;margin:14px 0 18px;border:3px solid var(--ink)}.tb th{background:var(--ink);color:#fff;text-align:left;padding:8px 12px}.tb td{padding:10px 12px;vertical-align:top;border-bottom:2px solid #e2dcd0}.tb td:first-child{font-weight:900;white-space:nowrap}.tb td:nth-child(2){font-weight:900}.tb td:nth-child(4){width:22%}.tb div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px}.tb div b{color:#b32a1d}
+@media(max-width:700px){.tb thead{display:none}.tb tr{display:grid;grid-template-columns:86px minmax(0,1fr);border-bottom:3px solid var(--ink)}.tb tr:last-child{border:0}.tb td,.tb td:nth-child(4){border:0;width:auto;padding:8px 10px 2px}.tb td:first-child{grid-row:1/4;padding-block:10px}.tb td:nth-child(n+3){grid-column:2;padding-top:2px}.tb td:nth-child(4){padding-bottom:10px;font-size:15px}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 label{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;padding:10px 0;min-height:44px;border-bottom:2px solid #ffffff44;cursor:pointer}
 label input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}label:has(:checked) span{opacity:.75;text-decoration:line-through}
@@ -70,6 +72,9 @@ label input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}label:
 <section class="band white"><div class="in"><h2>16 天總覽</h2><p>點任何一天，回到上面看當天場景。</p><div class="all" id="all" style="margin-top:12px"></div></div></section>
 <section class="band yel"><div class="in"><h2>晚上睡哪裡</h2><div class="bars" id="bars" aria-hidden="true"></div><ul class="hot2" id="hotels"></ul></div></section>
 <section class="band red"><div class="in two"><div><h2>訂票任務</h2><div id="todo"></div></div><div><h2>雪地裝備</h2><div id="pack"></div></div></div></section>
+<section class="band white" id="table"><div class="in"><h2>日程總表</h2><p id="tnow"></p>
+<table class="tb"><thead><tr><th>日期</th><th>行程</th><th>關鍵時間</th><th>住宿</th></tr></thead><tbody id="tb"></tbody></table>
+<button id="copy">複製文字版</button> <span id="copied" role="status"></span></div></section>
 </main>
 <footer class="band" style="padding-block:24px"><div class="in">角色以 <a href="https://github.com/0x0funky/agent-sprite-forge">Agent Sprite Forge</a> 製作，程式繪製，未使用生圖模型。勾選只存在這台裝置。車次、營業日與點燈時間以官網當天公告為準。</div></footer>
 <script>{
@@ -125,12 +130,16 @@ function hotels(){const o=[];for(let i=0;i<15;i++){const h=T[i][3];if(o.length&&
  const col={[KIN]:'#fff',[TAK]:'#bfe6f5',[TOK]:'#ff9d8f',[OI]:'#8fd19a',[APA]:'#d8c8f0'},nt={[KIN]:'¥116,920，信用卡 2/1 請款',[TAK]:'¥63,660 到店付款，另收住宿稅約 ¥800、入湯稅 ¥1,200。溫泉、房內洗脫烘',[TOK]:'自駕期間的基地',[OI]:'溫泉，一泊二食',[APA]:'¥7,017，離賽道近'};
  $('bars').innerHTML=o.map(x=>`<i style="width:${x.n/15*100}%;background:${col[x.h]}">${x.n}</i>`).join('');
  $('hotels').innerHTML=o.map(x=>`<li><s style="background:${col[x.h]}"></s><span><b>${x.h}</b><small>${nt[x.h]}</small></span><span>${lab(x.s)} 起 ${x.n} 晚</span></li>`).join('')+`<li><s style="background:var(--ink)"></s><b>2/11–2/14 四晚合計</b><b>¥${PL[plan].c.toLocaleString()}</b></li>`}
+const keys=d=>{const k=d[4].filter(q=>q[2]);return k.length?k:d[4]},day=i=>`${lab(i)}（${W[dt(i).getDay()]}）`;
+function table(){const n=PL[plan].n;$('tnow').textContent='目前方案：'+(plan==='p2'||plan==='p3'?'2/2、2/3 都下雨，':'')+n+'。在上面換天氣，這張表會跟著改。';
+ $('tb').innerHTML=T.map((d,i)=>`<tr style="background:${i>=7&&i<=10?'#e6f5fb':i>10?'#fff6d6':'#fff'}"><td>${day(i)}</td><td>${d[0]}</td><td>${keys(d).map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join('')}</td><td>${d[3]?'住 '+d[3]:'回家'}</td></tr>`).join('')}
+$('copy').onclick=async()=>{const x='名古屋日程總表\n\n'+T.map((d,i)=>`${day(i)} ${d[0]}\n${keys(d).map(q=>`・${q[0]} ${q[1]}`).join('\n')}${d[3]?`\n・住 ${d[3]}`:''}`).join('\n\n');try{await navigator.clipboard.writeText(x);$('copied').textContent='已複製，可以貼到 LINE'}catch(e){$('copied').textContent='這個瀏覽器不能複製，請直接截圖'}};
 function setPlan(p){plan=p;store('plan',p);T=trip(p);const bad=p==='p2'||p==='p3';
  $('wx').innerHTML=[['A',PL.A.n],['swap',PL.swap.n],['p3','兩天都下雨']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${k===p||(bad&&k==='p3')}">${n}</button>`).join('');
  $('wx2').innerHTML=bad?`<h3>2/9 晚上再看 2/12 的預報</h3><div class="opts">${['p2','p3'].map(k=>`<button data-p="${k}" aria-pressed="${k===p}">${PL[k].n}</button>`).join('')}</div>`:'';
  $('res').innerHTML=`<ul>${PL[p].r.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  $('days').innerHTML=T.map((d,i)=>`<button data-i="${i}"><span class="px">${lab(i)}</span>週${W[dt(i).getDay()]}</button>`).join('');
- $('all').innerHTML=T.map((d,i)=>`<button data-i="${i}"><b>${lab(i)}（${W[dt(i).getDay()]}）</b><span>${d[0]}</span></button>`).join('');hotels()}
+ $('all').innerHTML=T.map((d,i)=>`<button data-i="${i}"><b>${lab(i)}（${W[dt(i).getDay()]}）</b><span>${d[0]}</span></button>`).join('');hotels();table()}
 for(const w of['wx','wx2'])$(w).onclick=e=>{const b=e.target.closest('[data-p]');if(b){setPlan(b.dataset.p);show(cur,1)}};
 $('days').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};
 $('all').onclick=e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);scrollTo({top:0,behavior:calm?'auto':'smooth'})}};
