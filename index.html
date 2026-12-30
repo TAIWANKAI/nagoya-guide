@@ -61,8 +61,8 @@ label input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}label:
 <header><div class="in"><h1>名古屋冒險手冊</h1><b id="count">2027/1/31 – 2/15</b></div></header>
 <main>
 <section class="game"><div class="in">
-<div class="screen"><canvas id="cv" role="img" aria-label="像素風的當日場景，爸爸、媽媽和小孩站在前面"></canvas><div class="talk"><b id="who"></b><p id="say"></p><p id="reply"></p></div></div>
-<div class="ctl"><button id="flex" class="go" style="grid-column:span 2">秀肌肉</button><button id="horn" class="go" style="grid-column:span 2">媽媽牛角</button><button id="yay" class="go" style="grid-column:span 2">小孩比耶</button><button id="prev" style="grid-column:span 3">上一天</button><button id="next" style="grid-column:span 3">下一天</button></div>
+<div class="screen"><canvas id="cv" role="img" aria-label="像素風的當日場景，爸爸、媽媽和粉圓站在前面"></canvas><div class="talk"><b id="who"></b><p id="say"></p><p id="reply"></p></div></div>
+<div class="ctl"><button id="flex" class="go" style="grid-column:span 2">秀肌肉</button><button id="horn" class="go" style="grid-column:span 2">媽媽牛角</button><button id="yay" class="go" style="grid-column:span 2">粉圓比耶</button><button id="prev" style="grid-column:span 3">上一天</button><button id="next" style="grid-column:span 3">下一天</button></div>
 <div class="days" id="days" aria-label="選擇日期"></div></div></section>
 <section class="band white" id="today"><div class="in day" id="panel"></div></section>
 <section class="band sky"><div class="in"><h2>下雨怎麼辦？按按看</h2><p>2/1 晚上看預報再決定。選一個天氣，整本行程會跟著改。</p>
@@ -88,19 +88,19 @@ const base=[
 suz,osu,
 ['吉卜力公園：大倉庫','forest','今天走進森林裡的大倉庫。先取票再出發，不然我只能在門口做伏地挺身。',KIN,[['08:45','金山出發，JR 到千種，轉東山線到藤之丘，再轉 Linimo'],['10:00','大倉庫入場',1],['下午','慢慢逛，去ロタンダ風ヶ丘北口売店看看']],['紙本票，入園前先取票','純搭車約 35 分，另外留轉乘時間']],
 ['吉卜力公園：魔女之谷','witch','除夕快樂！城堡 12 點準時開門，遲到連魔法也救不了。',KIN,[['上午','魔女之谷：琪琪家、魔女之家'],['11:45','到霍爾的城堡門口'],['12:00','霍爾的城堡入場',1],['下午','魔法公主之里'],['晚上','除夕年夜飯']],['紙本票，入園前先取票','熱門餐廳建議先訂位']],
-['犬山城','castle','爬天守閣等於練腿日。小孩走不動，就坐我肩膀。',KIN,[['09:49','名鐵快速特急，10:19 到犬山；下一班 10:18',1],['上午','犬山城、三光稻荷神社'],['中午','犬山城下町邊走邊吃'],['16:30','店家幾乎都關了，回金山打包']],['週六人多，先去城再吃小吃','明天退房']],
+['犬山城','castle','爬天守閣等於練腿日。粉圓走不動，就坐我肩膀。',KIN,[['09:49','名鐵快速特急，10:19 到犬山；下一班 10:18',1],['上午','犬山城、三光稻荷神社'],['中午','犬山城下町邊走邊吃'],['16:30','店家幾乎都關了，回金山打包']],['週六人多，先去城再吃小吃','明天退房']],
 ['搭 Hida 上高山','train','特急 Hida 出發！窗外越來越白，我的手臂越來越冷。',TAK,[['09:00','退房，到名古屋站買便當'],['09:39','Hida 5 出發，12:14 到高山',1],['下午','飯店放行李，逛古い町並'],['點心','飛驒牛壽司：こって牛、坂口屋；Sample Village'],['晚餐','味藏天國或丸明燒肉，先抽號碼牌']],['房內要打掃，11 點前把磁鐵貼在門外']],
 ['白川鄉合掌村','gassho','合掌屋的屋頂好陡，跟我的斜方肌差不多。',TAK,[['09:35','濃飛巴士出發',1],['到達後','先上展望台，接駁車單程 ¥300，約 20 分一班'],['中午','逛合掌村，全程約 4 小時'],['14:45','巴士回高山；下一班 15:45',1],['晚上','高山晚餐']],['去回程都先訂，1/8 開放','雪地滑，慢慢走']],
 ['新穗高纜車','rope','山頂常常零下十度。今天連我都要穿外套了。',TAK,[['早上','早點排隊搭巴士，不能預約',1],['上午','新穗高纜車上山看雪景'],['下午','回高山吃飯、逛超市'],['備案','山上天氣差，改去飛驒古川散步']],['奧飛驒 2 日套票，大人 ¥7,700','出發前看纜車官網，強風會停駛']],
 ['租車玩雪日','snow','雪橇我來拉，全家坐好。這叫雪地重訓！',TAK,[['路況好','MEIHO 滑雪場，車程約 70 分'],['想近點','飛騨かわい，約 30 分，免費入園'],['下大雪','平湯溫泉'],['不開車','搭巴士去 Honoki 平，約 45 分，免預約']],['租車要雪胎和兒童座椅','路況不好就取消租車，不硬開']],
 pick,lego,percy,back,
 ['熱田神宮，回家','air','謝謝搭乘肌肉導遊！回家記得喝高蛋白。下次見！',null,[['上午','熱田神宮'],['14:30','常滑的機場店還車，先加滿油',1],['下午','接駁到航廈，逛波音博物館'],['託運前','先辦退稅，再託運行李'],['19:40','中部機場起飛，22:15 到桃園',1]],['還車訂單到 16:00','免稅品另外放']]];
-const RE={air:['小孩','飛機！飛機！我要坐窗邊！'],city:['媽媽','袋子給爸爸提，信用卡給我。'],race:['小孩','我要開紅色那台！衝啊！'],temple:['媽媽','豆子是撒鬼的，不是給你當點心的。'],forest:['小孩','我要找龍貓！牠在哪裡？'],witch:['媽媽','爸爸去排隊，我們先拍照。'],castle:['小孩','爸爸抱！我不要走樓梯！'],train:['媽媽','便當買了，座位對了，出發。'],gassho:['小孩','這個房子戴雪帽子！'],rope:['媽媽','有人只穿背心上山，我假裝不認識。'],snow:['小孩','再一次！再滑一次！'],market:['媽媽','朝市先吃一輪，再趕火車。'],brick:['小孩','我要住在積木城堡裡！'],steam:['小孩','嗚嗚！火車冒煙了！'],lights:['媽媽','好美。你們兩個看鏡頭，笑一個。']};
+const RE={air:['粉圓','飛機！飛機！我要坐窗邊！'],city:['媽媽','袋子給爸爸提，信用卡給我。'],race:['粉圓','我要開紅色那台！衝啊！'],temple:['媽媽','豆子是撒鬼的，不是給你當點心的。'],forest:['粉圓','我要找龍貓！牠在哪裡？'],witch:['媽媽','爸爸去排隊，我們先拍照。'],castle:['粉圓','爸爸抱！我不要走樓梯！'],train:['媽媽','便當買了，座位對了，出發。'],gassho:['粉圓','這個房子戴雪帽子！'],rope:['媽媽','有人只穿背心上山，我假裝不認識。'],snow:['粉圓','再一次！再滑一次！'],market:['媽媽','朝市先吃一輪，再趕火車。'],brick:['粉圓','我要住在積木城堡裡！'],steam:['粉圓','嗚嗚！火車冒煙了！'],lights:['媽媽','好美。你們兩個看鏡頭，笑一個。']};
 const W='日一二三四五六',dt=i=>new Date(2027,0,31+i),lab=i=>`${dt(i).getMonth()+1}/${dt(i).getDate()}`;
 const cp=(a,o)=>Object.assign([...a],o);
 function trip(p){const t=[...base];
  if(p==='swap'){t[2]=cp(osu,{2:'下雨天逛有屋頂的商店街，完美。鈴鹿明天再衝！',4:osu[4].filter(q=>q[0]!=='13:18'),5:['節分活動在 2/3，今天沒有','雪衣缺什麼，今天補齊'],6:1});t[3]=suz}
- if(p==='p2'||p==='p3')t[2]=['名古屋站雨天逛街','city','外面下雨，室內開逛。二頭肌今天負責提袋子。',KIN,[['上午','JR Gate Tower 7 樓 KidO Kid，小孩放電'],['午餐','12–13 樓餐廳街'],['下午','8 樓書店、9–10 樓 Bic Camera、11 樓 UNIQLO'],['傍晚','15 樓 Sky Street']],['鈴鹿改看 2/12 天氣'],1];
+ if(p==='p2'||p==='p3')t[2]=['名古屋站雨天逛街','city','外面下雨，室內開逛。二頭肌今天負責提袋子。',KIN,[['上午','JR Gate Tower 7 樓 KidO Kid，粉圓放電'],['午餐','12–13 樓餐廳街'],['下午','8 樓書店、9–10 樓 Bic Camera、11 樓 UNIQLO'],['傍晚','15 樓 Sky Street']],['鈴鹿改看 2/12 天氣'],1];
  if(p==='p2'){t[11]=cp(pick,{0:'朝市，取車到鈴鹿',3:APA,4:[...pick[4].slice(0,4),['傍晚','開車約 1 小時，鈴鹿 AEON Mall 晚餐']]});
   t[12]=cp(suz,{2:'終於等到好天氣！今天自己開車，直接殺到賽道。',3:TOK,4:[['早上','從 APA 鈴鹿開車過去'],['10:00','開園，備用衣物先放置物櫃',1],['16:30','閉園，開車約 1 小時回東海']],5:['門票不能退，確定日期再買','開園日與時間先看官網']})}
  if(p==='p3'){t[12]=percy;t[13]=back;t[14]=lego}
@@ -116,7 +116,7 @@ const now=new Date(),today=Math.round((new Date(now.getFullYear(),now.getMonth()
 $('count').textContent=today<0?`1/31 出發，還有 ${-today} 天`:today<16?`旅程第 ${today+1} 天`:'2027/1/31 – 2/15，旅程完成';
 function say(s,re){clearInterval(typing);const e=$('say'),q=$('reply'),end=()=>{q.textContent=re?`${re[0]}：${re[1]}`:'';if(re&&!calm){act=re[0]==='媽媽'?'mom':'kid';pose='pose';until=performance.now()+2400}};q.textContent='';if(calm){e.textContent=s;end();return}let n=0;e.textContent='';typing=setInterval(()=>{e.textContent=s.slice(0,++n);if(n>=s.length){clearInterval(typing);end()}},28)}
 function show(i,quiet){cur=(i+16)%16;const d=T[cur];enter=performance.now();act='dad';pose='point';until=enter+2600;
- $('who').textContent=`${lab(cur)}（${W[dt(cur).getDay()]}）${d[0]}`;say('爸爸：'+d[2],cur===15?['小孩','下次還要坐飛機！']:RE[d[1]]);
+ $('who').textContent=`${lab(cur)}（${W[dt(cur).getDay()]}）${d[0]}`;say('爸爸：'+d[2],cur===15?['粉圓','下次還要坐飛機！']:RE[d[1]]);
  $('panel').innerHTML=`<div class="hd"><h2>${lab(cur)}（${W[dt(cur).getDay()]}）${d[0]}</h2></div><ol class="q">${d[4].map(q=>`<li><time>${q[0]}</time><span class="${q[2]?'hot':''}">${q[1]}</span></li>`).join('')}</ol><div>${d[3]?`<div class="stay"><h3>今晚住</h3>${d[3]}</div>`:''}<div class="note"><h3>導遊提醒</h3><ul>${d[5].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
  [...$('days').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));
  const b=$('days').children[cur],s=$('days');s.scrollTo({left:b.offsetLeft-s.offsetLeft-s.clientWidth/2+33,behavior:calm||quiet?'auto':'smooth'});
@@ -136,12 +136,12 @@ $('days').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.
 $('all').onclick=e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);scrollTo({top:0,behavior:calm?'auto':'smooth'})}};
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
 const brag=['看清楚了嗎？左邊叫 Hida，右邊叫白川。','這不是行李，是我的二頭肌。','背心是制服，肌肉是識別證。','小心，這裡有兩座山不在地圖上。'];let bi=0;
-const lines={dad:brag.map(x=>'爸爸：'+x),mom:['媽媽：牛角預備，衝！','媽媽：行程我看過了，都聽我的。','媽媽：這張拍得不好，再來一張。'],kid:['小孩：耶！','小孩：我的小揪揪是天線，收得到點心的訊號。','小孩：爸爸，肚子餓了。']};
+const lines={dad:brag.map(x=>'爸爸：'+x),mom:['媽媽：牛角預備，衝！','媽媽：行程我看過了，都聽我的。','媽媽：這張拍得不好，再來一張。'],kid:['粉圓：耶！','粉圓：我的小揪揪是天線，收得到點心的訊號。','粉圓：我不是點心，但我想吃點心。']};
 const go=a=>{act=a;pose=a==='dad'?'flex':'pose';until=performance.now()+2600;say(lines[a][bi++%lines[a].length]);draw(performance.now())};
 $('flex').onclick=()=>go('dad');$('horn').onclick=()=>go('mom');$('yay').onclick=()=>go('kid');
 $('cv').onclick=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*w,y=(e.clientY-b.top)/b.height*H,c=dadX();go(x>c+22&&x<c+47&&y>82?'kid':x>c+38&&x<c+80?'mom':'dad')};
 const lists={todo:[['t1','現在：查兩班培西號和 2/13 大井川飯店的取消規定'],['t2','現在：訂 2/10 高山當天來回租車，取消舊的 Toyota 高山→關'],['t3','現在：查鈴鹿、LEGOLAND 官網的開園日'],['t4','1/2：近鐵特急，名古屋來回白子；先看能不能改日期'],['t5','1/7：JR 名古屋→高山，Hida 5'],['t6','1/8：白川鄉巴士去回程'],['t7','1/11：JR 高山→名古屋，Hida 8'],['t8','出發前：駕照日文譯本、護照、Visit Japan Web'],['t9','2/1 晚上：看預報，決定鈴鹿日期再買門票'],['t10','2/4 入園前：取吉卜力兩天的紙本票'],['t11','LEGOLAND 門票：入園 7 天前買']],
-pack:[['p1','小孩防水手套，不要用針織毛線的'],['p2','大人小孩的毛帽、脖圍'],['p3','厚羊毛襪，每人 2–3 雙'],['p4','大人簡易冰爪'],['p5','暖暖包，貼式和手握式'],['p6','小孩吊帶雪褲，羽絨背心穿在外面，上廁所比較快'],['p7','導遊的外套，背心不算']]};
+pack:[['p1','粉圓防水手套，不要用針織毛線的'],['p2','大人小孩的毛帽、脖圍'],['p3','厚羊毛襪，每人 2–3 雙'],['p4','大人簡易冰爪'],['p5','暖暖包，貼式和手握式'],['p6','粉圓吊帶雪褲，羽絨背心穿在外面，上廁所比較快'],['p7','導遊的外套，背心不算']]};
 const done=store('done')||{};for(const k in lists){$(k).innerHTML=lists[k].map(([i,s])=>`<label><input type="checkbox" id="${i}" ${done[i]?'checked':''}><span>${s}</span></label>`).join('');$(k).onchange=e=>{done[e.target.id]=e.target.checked;store('done',done)}}
 // ---- 場景：低解析度畫布 ----
 const cv=$('cv'),g=cv.getContext('2d'),H=132;let w=240;const img=new Image(),fam=new Image(),dadX=()=>Math.round(Math.max(31,w*.2));
